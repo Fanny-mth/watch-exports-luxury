@@ -1,0 +1,14 @@
+# downloaded and generated data (re-created by notebooks 01 and 02)
+data/raw/
+data/processed/
+
+# Python, Jupyter, editors, OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
