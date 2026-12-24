@@ -1,0 +1,9 @@
+,Exposure,OLS controls,OLS full,Ridge controls,Ridge full,Lasso controls,Lasso full,PCR full
+Swatch Group,High,-7.73,-48.37,-0.01,-2.46,0.00,-1.67,-13.15
+Richemont,High,-4.58,-54.35,0.03,-0.38,0.11,0.09,-13.66
+LVMH,Medium,-8.30,-58.35,-0.01,-0.83,0.00,0.00,-12.96
+Hermès,Medium,-7.04,-60.42,-2.81,-1.39,-0.38,-0.23,-9.04
+Kering,Medium,-6.43,-44.00,0.20,-0.42,-0.10,-0.06,-8.98
+Burberry,None,-4.48,-45.29,-0.01,0.00,-0.30,-0.05,-7.07
+Moncler,None,-4.96,-69.33,-0.07,-0.22,0.00,0.00,-4.54
+Prada,None,-1.62,-93.56,-0.82,-0.85,-0.07,-1.54,-21.34
