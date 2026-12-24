@@ -18,7 +18,7 @@ from . import config as cfg
 
 def walk_forward(X: pd.DataFrame, y: pd.Series, make_model: Callable, cols: list[str] | None = None,
                  initial: int = cfg.INITIAL_TRAIN, step: int = cfg.REFIT_EVERY,
-                 proba: bool = False, on_fit: Callable | None = None) -> pd.Series:
+                 proba: bool = False, on_fit: Callable | None = None, gap: int = 0) -> pd.Series:
     """Out-of-sample predictions of `make_model()` with an expanding window.
 
     Row t of X holds information known at the end of month t and y[t] is the
@@ -28,6 +28,9 @@ def walk_forward(X: pd.DataFrame, y: pd.Series, make_model: Callable, cols: list
     proba=True returns the predicted probability of class 1 (classifiers).
     on_fit(model, first_test_date, cols) is called after each estimation,
     e.g. to record which variables the Lasso kept.
+    gap drops the last `gap` training rows. It is needed when the target spans
+    several months (e.g. a 3-month return, gap = 2): the targets of the last
+    training rows would otherwise end after the forecast date.
     """
     cols = list(X.columns) if cols is None else cols
     preds = pd.Series(np.nan, index=y.index, dtype=float)
@@ -35,7 +38,7 @@ def walk_forward(X: pd.DataFrame, y: pd.Series, make_model: Callable, cols: list
     for start in range(initial, n, step):
         stop = min(start + step, n)
         model = make_model()
-        model.fit(X.iloc[:start][cols], y.iloc[:start])
+        model.fit(X.iloc[:start - gap][cols], y.iloc[:start - gap])
         X_test = X.iloc[start:stop][cols]
         if proba:
             classes = list(model.classes_)

@@ -11,6 +11,9 @@ forward by a year.
 """
 from __future__ import annotations
 
+import os
+
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")   # see notebook 06, first cell
 import numpy as np
 import pandas as pd
 import torch
@@ -106,7 +109,7 @@ def walk_forward_lstm(panel: pd.DataFrame, cols: list[str],
     and standard deviation only. The last VAL_SHARE of training months (in time
     order) is used for early stopping. Predictions are averaged over SEEDS.
     """
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
     X, y, index = make_sequences(panel, cols)
     n_feat = len(cols)
     dates = index["date"]

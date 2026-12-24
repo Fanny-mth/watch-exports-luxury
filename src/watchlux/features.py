@@ -60,7 +60,15 @@ def export_features(exports: pd.DataFrame) -> pd.DataFrame:
 
 def build_dataset(daily_prices: pd.DataFrame, exports: pd.DataFrame) -> pd.DataFrame:
     """Long panel: one row per (date, stock) with target, controls and export features."""
+    daily_prices = daily_prices.copy()
+    for ticker, listed in cfg.LISTING_DATES.items():   # drop quotes before the IPO
+        daily_prices.loc[daily_prices.index < pd.Timestamp(listed), ticker] = np.nan
     monthly = month_end(daily_prices)
+    # The current month is not over yet: drop it, so that no partial-month
+    # return is used as a target.
+    last_day = daily_prices.dropna(how="all").index.max()
+    if last_day < last_day + pd.offsets.BMonthEnd(0):
+        monthly = monthly.iloc[:-1]
     rets = log_returns(monthly)
     mkt = market_return(monthly)
     fx = log_returns(monthly[list(cfg.FX_TICKERS)]).rename(columns=cfg.FX_TICKERS)
@@ -84,6 +92,14 @@ def build_dataset(daily_prices: pd.DataFrame, exports: pd.DataFrame) -> pd.DataF
     panel = pd.concat(rows).reset_index().rename(columns={"index": "date"})
     panel = panel[panel["date"] >= pd.Timestamp(cfg.SAMPLE_START)]
     return panel.sort_values(["stock", "date"]).reset_index(drop=True)
+
+
+def add_horizon_target(panel: pd.DataFrame, h: int) -> pd.DataFrame:
+    """Add `y_{h}m`: the log return over months t+1 .. t+h (sum of h monthly returns)."""
+    g = panel.groupby("stock")["y"]
+    out = panel.copy()
+    out[f"y_{h}m"] = sum(g.shift(-k) for k in range(h))
+    return out
 
 
 def export_cols(df: pd.DataFrame) -> list[str]:

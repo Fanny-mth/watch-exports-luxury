@@ -41,18 +41,12 @@ def download_prices(start: str = cfg.DOWNLOAD_START, end: str | None = None) -> 
 # 2. Swiss customs file
 # ==========================================================================
 def find_customs_url() -> str:
-    """Look up the current download link of the monthly export file on opendata.swiss."""
-    try:
-        r = requests.get(cfg.CKAN_API, params={"id": cfg.CUSTOMS_DATASET_ID}, timeout=30)
-        r.raise_for_status()
-        resources = r.json()["result"]["resources"]
-        for res in resources:
-            url = res.get("url") or res.get("download_url") or ""
-            if "EXP" in url.upper() and url.lower().endswith((".zip", ".csv")):
-                return url
-    except Exception as exc:  # network error or changed API: fall back to the known link
-        print("Could not query opendata.swiss:", exc)
-    return cfg.CUSTOMS_FALLBACK_URL
+    """Download link of the monthly export file (see config.CUSTOMS_DATASET_PAGE).
+
+    The customs office moved this file in 2026; if the link breaks again, the
+    current one is listed on the data set page on opendata.swiss.
+    """
+    return cfg.CUSTOMS_URL
 
 
 def download_file(url: str, dest: Path, chunk: int = 2**20) -> Path:

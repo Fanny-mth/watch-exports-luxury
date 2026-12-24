@@ -40,6 +40,10 @@ STOCKS = {
 STOCK_NAMES = {t: v[0] for t, v in STOCKS.items()}
 EXPOSURE = {v[0]: v[1] for v in STOCKS.values()}
 
+# Initial public offerings inside the sample: prices before these dates are
+# ignored (Yahoo Finance shows some pre-listing quotes for Prada).
+LISTING_DATES = {"MONC.MI": "2013-12-16", "1913.HK": "2011-06-24"}
+
 # Controls
 FX_TICKERS = {"EURUSD=X": "fx_usd", "EURCNY=X": "fx_cny", "EURCHF=X": "fx_chf"}
 # STOXX Europe 600 first; Euro Stoxx 50 only fills months where the first is missing
@@ -48,14 +52,10 @@ MARKET_TICKERS = ["^STOXX", "^STOXX50E"]
 # --------------------------------------------------------------------------
 # Swiss customs data (Federal Office for Customs and Border Security, FOCBS)
 # --------------------------------------------------------------------------
-CUSTOMS_DATASET_ID = (
-    "schweizerische-exporte-und-importe-nach-tarifnummer-und-land-monatliche-daten-ab-1988"
-)
-CKAN_API = "https://ckan.opendata.swiss/api/3/action/package_show"
-CUSTOMS_FALLBACK_URL = (
-    "https://www.bazg.admin.ch/dam/bazg/de/dokumente/abgaben/aussenhandelstatistik/"
-    "diffusion/Daten/Waren/OGD_EXP_TN_M.zip.download.zip/OGD_EXP_TN_M.zip"
-)
+# Data set "Goods: Foreign trade by tariff number / country" (BAZG_TARIFNR_LAND),
+# monthly since 1988, updated every month. English export file (~660 MB zipped).
+CUSTOMS_DATASET_PAGE = "https://opendata.swiss/en/dataset/waren-aussenhandel-nach-tarifnummer-land"
+CUSTOMS_URL = "https://ocean.nivel.bazg.admin.ch/open-data-reports/TN8_EXP_en/TN8_EXP_en.zip"
 HS_PREFIXES = ("9101", "9102")   # wrist-watches and other watches
 
 # Destination markets kept as separate predictors (ISO alpha-2 code -> label).
