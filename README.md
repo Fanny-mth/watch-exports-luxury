@@ -8,7 +8,7 @@ Author: **Fanny Mathieu**
 **Approach.** For each of eight luxury groups, next-month returns are forecast out-of-sample with and without the export variables: OLS, Ridge, Lasso, principal component regression and an LSTM for the size of the return; logistic regression and a random forest for its direction. Forecasts are evaluated with a walk-forward (expanding window) scheme against the historical mean, using the out-of-sample R² and the Clark–West test.
 
 - Paper: [`paper/paper.pdf`](paper/paper.pdf)
-- Video (≈15 min): `paper/presentation.mp4`, or link: _to be added_
+- Video (≈15 min): VIDEO_LINK
 
 ## Repository layout
 
@@ -45,13 +45,18 @@ Every figure and table in the paper is written to `results/` by one of the noteb
 ## How to run
 
 ```bash
+git clone https://github.com/Fanny-mth/watch-exports-luxury.git
+cd watch-exports-luxury
 pip install -r requirements.txt
-cd notebooks
-jupyter nbconvert --to notebook --execute --inplace 01_get_data.ipynb
-# ... then 02 to 06 in order, or open them in Jupyter and choose "Restart & Run All"
 ```
 
-Each notebook runs from top to bottom in a fresh kernel and only needs the outputs of the notebooks before it.
+**Everything in one command** (runs notebooks 01 to 07 in order and saves their outputs):
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/0*.ipynb
+```
+
+**Or stage by stage:** open the notebooks in JupyterLab and run them in order (01 to 07), each with *Kernel → Restart Kernel and Run All Cells*. Each notebook runs from top to bottom in a fresh kernel and only needs the outputs of the notebooks before it.
 
 **Resources and running time.** The project is sized for the course workspace (no GPU needed). It was developed and run on a personal laptop (Apple M1, Python 3.14 with Anaconda); approximate times:
 
@@ -84,4 +89,4 @@ The customs file is updated every month and marks each row as definitive or prov
 
 ## Declaration of tools
 
-The code was written with the help of Claude (Anthropic), a generative AI assistant, as declared in the appendix of the paper. No code was copied from other sources; all libraries are used as published.
+I was assisted throughout the project by Claude (Anthropic), a generative AI assistant, which wrote the code following my research design, helped me debug it, and helped me draft and revise the paper (see the appendix of the paper). No other code was copied from external sources; published libraries are used as intended.
