@@ -89,4 +89,4 @@ The customs file is updated every month and marks each row as definitive or prov
 
 ## Declaration of tools
 
-I was assisted throughout the project by Claude (Anthropic), a generative AI assistant, which wrote the code following my research design, helped me debug it, and helped me draft and revise the paper (see the appendix of the paper). No other code was copied from external sources; published libraries are used as intended.
+I was assisted throughout the project by Claude (Anthropic), a generative AI assistant, which helped me write the code following my research design, helped me debug it, and helped me draft and revise the paper (see the appendix of the paper). No other code was copied from external sources; published libraries are used as intended.
