@@ -89,4 +89,6 @@ The customs file is updated every month and marks each row as definitive or prov
 
 ## Declaration of tools
 
-I was assisted throughout the project by Claude (Anthropic), a generative AI assistant, which helped me write the code following my research design, helped me debug it, and helped me draft and revise the paper (see the appendix of the paper). No other code was copied from external sources; published libraries are used as intended.
+I used Claude (Anthropic), a generative AI assistant, throughout the project. Following my research design (research question, data sources, choice of stocks and sample period, as approved in my proposal), Claude helped me write the code of the module and notebooks, helped me debug the errors that appeared when I ran them on my computer, and helped me draft and revise the text of the paper and its references.
+
+I ran every notebook myself on my own laptop and reported the problems I found, which were then fixed (for example, quotes before a stock's listing date and a library conflict on my computer). The full pipeline was also run from a fresh clone on Nuvolos to check that it is reproducible. I checked that the figures and tables in the paper match the saved outputs, and I take responsibility for the content of the paper.
