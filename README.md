@@ -8,7 +8,7 @@ Author: **Fanny Mathieu**
 **Approach.** For each of eight luxury groups, next-month returns are forecast out-of-sample with and without the export variables: OLS, Ridge, Lasso, principal component regression and an LSTM for the size of the return; logistic regression and a random forest for its direction. Forecasts are evaluated with a walk-forward (expanding window) scheme against the historical mean, using the out-of-sample R² and the Clark–West test.
 
 - Paper: [`paper/paper.pdf`](paper/paper.pdf)
-- Video (≈15 min): VIDEO_LINK
+- Video (≈15 min): https://drive.google.com/file/d/1SfVL_z6tNpw-LfRbFn5obS5x21udsJRH/view?usp=drive_link
 
 ## Repository layout
 
